@@ -1,0 +1,515 @@
+/* ==========================================================================
+   OFFICIAL TELEVISION AUCTION BROADCAST GRAPHICS (IPL REFERENCE EDIT)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700;900&family=Share+Tech+Mono&display=swap');
+
+:root {
+  /* Precise Broadcast TV Color Scheme */
+  --tv-gold-grad: linear-gradient(90deg, #8a6621 0%, #d4af37 35%, #fff3a8 50%, #d4af37 65%, #a67c1e 100%);
+  --tv-gold-solid: #e2b43b;
+  --tv-gold-glow: rgba(226, 180, 59, 0.35);
+
+  --tv-cyan-grad: linear-gradient(90deg, #005f73 0%, #00f0ff 50%, #005f73 100%);
+  --tv-cyan-solid: #00f0ff;
+  --tv-cyan-glow: rgba(0, 240, 255, 0.3);
+
+  --tv-red-live: #ff2952;
+  --tv-card-bg: rgba(6, 10, 23, 0.88);
+  --tv-border-gold: rgba(226, 180, 59, 0.4);
+  --tv-border-cyan: rgba(0, 240, 255, 0.45);
+  --tv-border-light: rgba(255, 255, 255, 0.1);
+  
+  --broadcast-text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 4px 10px rgba(0, 0, 0, 0.7);
+  --tv-safe-gap: 20px;
+}
+
+/* ==========================================================================
+   OBS SCREEN CONFIGURATION & TRANSPARENCY
+   ========================================================================== */
+.fullscreen-container.idle-broadcast-overlay-canvas {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  width: 100%;
+  height: 100%;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+}
+
+.idle-camera-safe-zone {
+  flex: 1;
+  background: transparent !important;
+  pointer-events: none;
+}
+
+/* Master floating container aligning panels above ticker */
+.idle-broadcast-master-console {
+  width: calc(100% - 80px);
+  margin: 0 auto 16px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 100;
+  box-sizing: border-box;
+}
+
+/* 3-Column Floating Grid */
+.idle-broadcast-info-bar {
+  display: grid;
+  grid-template-columns: 1.15fr 1.55fr 1.15fr !important; /* Asymmetrical layouts */
+  gap: var(--tv-safe-gap) !important;
+  align-items: end;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+/* Universal segment box foundations */
+.idle-panel-segment {
+  background: var(--tv-card-bg) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 24px 20px 24px !important;
+}
+
+/* Subtle raster scan lines across graphics modules */
+.idle-panel-segment::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   LEFT COMPONENT: LAST SOLD (GOLD RIBBON HERO DESIGN)
+   ========================================================================== */
+.idle-panel-segment.idle-left-sold {
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 94% 100%, 0 100%); /* Bottom-Right Chamfer Cut */
+  box-shadow: inset 0 0 0 1px var(--tv-border-gold) !important;
+  border: none !important;
+}
+
+/* Decorative Gold Top Rail */
+.idle-panel-segment.idle-left-sold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--tv-gold-grad);
+  z-index: 10;
+}
+
+/* Skewed "LAST SOLD" tab absolute positioning */
+.idle-left-sold .idle-panel-title {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  background: var(--tv-gold-grad) !important;
+  color: #02040a !important;
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: 2px !important;
+  padding: 4px 24px 4px 16px !important;
+  clip-path: polygon(0 0, 85% 0, 100% 100%, 0 100%); /* Skewed tab end */
+  border: none !important;
+  z-index: 10;
+  text-shadow: none !important;
+}
+
+.idle-sold-meta-strip {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 10px;
+  z-index: 5;
+  margin-top: 10px;
+}
+
+.idle-sold-pname {
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 34px !important;
+  font-weight: 900 !important;
+  color: #ffffff !important;
+  text-transform: uppercase !important;
+  line-height: 1.0 !important;
+  letter-spacing: -0.5px;
+  text-shadow: var(--broadcast-text-shadow) !important;
+}
+
+.idle-sold-team {
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.5px;
+}
+
+/* Sold Price Pill Wrapper */
+.idle-sold-price-badge {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Red "SOLD" flag indicator */
+.idle-sold-price-badge span {
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #a81c2f 0%, #e11d48 100%);
+  padding: 3px 12px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.idle-sold-price-badge strong {
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 36px !important;
+  font-weight: 900 !important;
+  color: var(--tv-gold-solid) !important;
+  text-shadow: 0 0 15px var(--tv-gold-glow) !important;
+}
+
+/* ==========================================================================
+   CENTER COMPONENT: TV EXPENSIVE LEADERBOARD
+   ========================================================================== */
+.idle-panel-segment.idle-center-top5 {
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 96% 100%, 4% 100%, 0 90%); /* Symmetrical Bottom Cuts */
+  box-shadow: inset 0 0 0 1px var(--tv-border-light) !important;
+  border: none !important;
+}
+
+/* Sleek top centering tab */
+.idle-center-top5 .idle-panel-title {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-top: none !important;
+  color: #ffffff !important;
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 900 !important;
+  letter-spacing: 2px !important;
+  padding: 4px 20px !important;
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+  z-index: 10;
+}
+
+.idle-top5-table {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: flex-end;
+  height: 100%;
+  margin-top: 15px;
+}
+
+.idle-top5-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  padding: 4px 14px !important;
+  border-radius: 0px !important;
+}
+
+/* Row Rank #1 Gilded Leadership row */
+.idle-top5-row:first-child {
+  background: var(--tv-gold-grad) !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: 0 4px 15px rgba(226, 180, 59, 0.3) !important;
+}
+
+.idle-top5-row:first-child * {
+  color: #02040a !important;
+  font-weight: 900 !important;
+  text-shadow: none !important;
+}
+
+.top5-rank {
+  font-family: 'Oswald', sans-serif !important;
+  font-weight: 900 !important;
+  font-size: 18px !important;
+  color: var(--tv-gold-solid) !important;
+}
+
+.top5-name {
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  text-transform: uppercase !important;
+  flex: 1 !important;
+}
+
+.top5-team {
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: rgb(232, 235, 66) !important;
+  text-transform: uppercase !important;
+}
+
+.top5-price {
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  color: var(--tv-gold-solid) !important;
+}
+
+/* ==========================================================================
+   RIGHT COMPONENT: NEXT PLAYER (NEON CYAN DESIGN)
+   ========================================================================== */
+.idle-panel-segment.idle-right-upcoming {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 6% 100%, 0 88%); /* Bottom-Left Chamfer Cut */
+  box-shadow: inset 0 0 0 1px var(--tv-border-cyan) !important;
+  border: none !important;
+}
+
+/* Decorative Cyan Top Rail */
+.idle-panel-segment.idle-right-upcoming::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--tv-cyan-grad);
+  z-index: 10;
+}
+
+/* Skewed "NEXT PLAYER" tab absolute positioning */
+.idle-right-upcoming .idle-panel-title {
+  position: absolute;
+  top: 3px;
+  right: 0;
+  background: var(--tv-cyan-grad) !important;
+  color: #02040a !important;
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: 2px !important;
+  padding: 4px 16px 4px 24px !important;
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%); /* Skewed tab start */
+  border: none !important;
+  z-index: 10;
+  text-shadow: none !important;
+}
+
+.idle-upcoming-meta-strip {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 10px;
+  z-index: 5;
+  margin-top: 10px;
+}
+
+.idle-upcoming-pname {
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 34px !important;
+  font-weight: 900 !important;
+  color: #ffffff !important;
+  text-transform: uppercase !important;
+  line-height: 1.0 !important;
+  letter-spacing: -0.5px;
+  text-shadow: var(--broadcast-text-shadow) !important;
+}
+
+.idle-upcoming-role {
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--tv-cyan-solid) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.5px;
+}
+
+/* Price Badge Layout matching Left */
+.idle-upcoming-price {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Cyan "COMING UP" flag indicator */
+.idle-upcoming-price span {
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  color: #ffffff !important;
+  background: rgba(0, 240, 255, 0.2);
+  border: 1px solid var(--tv-cyan-solid);
+  padding: 3px 10px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.idle-upcoming-price strong {
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 36px !important;
+  font-weight: 900 !important;
+  color: #ffffff !important;
+  text-shadow: 0 0 10px var(--tv-cyan-glow) !important;
+}
+
+/* ==========================================================================
+   LOWEST BROADCAST HUD TELEMETRY STRIP (FULL WIDTH LAYER)
+   ========================================================================== */
+.broadcast-hud-telemetry-strip {
+  height: 40px;
+  background: rgba(2, 4, 12, 0.95);
+  backdrop-filter: blur(15px);
+  border: none !important;
+  border-top: 2px solid var(--tv-gold-solid) !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  box-sizing: border-box;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8);
+  position: relative;
+}
+
+.telemetry-pill-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Skewed LIVE Banner Flag */
+.live-pill {
+  background: var(--tv-red-live) !important;
+  color: #ffffff;
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 4px 14px;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transform: skewX(-12deg);
+}
+
+.live-pill * {
+  transform: skewX(12deg);
+}
+
+.live-pulse-dot {
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  border-radius: 50%;
+  animation: telemetry-pulse 1s infinite alternate;
+}
+
+.tel-round {
+  color: #ffffff;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.telemetry-stats {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.stat-unit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 1px;
+}
+
+.stat-val {
+  font-family: 'Oswald', sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.stat-val.highlight-cyan {
+  color: var(--tv-cyan-solid);
+}
+
+.telemetry-clock {
+  font-family: 'Share Tech Mono', monospace;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   BROADCAST TRANSITIONS & ANIMATIONS
+   ========================================================================== */
+@keyframes telemetry-pulse {
+  0% { transform: scale(0.8); opacity: 0.3; }
+  100% { transform: scale(1.3); opacity: 1; }
+}
+
+.animate-hud {
+  animation: tv-slide-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tv-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

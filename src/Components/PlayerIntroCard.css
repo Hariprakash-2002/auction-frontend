@@ -1,0 +1,306 @@
+/* ==========================================================================
+   ORIGINAL PREMIUM PLAYER INTRO OVERLAY SYSTEM (3840x2160 UHD DESIGN)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700;900&family=Montserrat:wght@400;700;900&display=swap');
+
+:root {
+  --intro-gold-grad: linear-gradient(90deg, #9f782f 0%, #ffd700 50%, #b8860b 100%);
+  --intro-gold-solid: #ffd700;
+  --intro-blue-accent: rgba(0, 168, 255, 0.15);
+  --intro-obsidian-dark: #02040a;
+  --intro-steel-gray: #121622;
+  --intro-glass-border: rgba(255, 255, 255, 0.08);
+}
+
+.player-intro-screen {
+  background: var(--intro-obsidian-dark);
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   CINEMATIC STADIUM BACKGROUND
+   ========================================================================== */
+.intro-stadium-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(15, 23, 42, 0.95) 0%, rgba(2, 4, 10, 1) 100%),
+    #02040a;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stadium-spotlight {
+  position: absolute;
+  top: -10%;
+  width: 40vw;
+  height: 120vh;
+  background: conic-gradient(from 180deg at 50% 0%, rgba(255, 255, 255, 0.03) 0deg, transparent 50deg, transparent 310deg, rgba(255, 255, 255, 0.03) 360deg);
+  filter: blur(20px);
+  transform-origin: top center;
+  mix-blend-mode: screen;
+}
+
+.stadium-spotlight.left-beam {
+  left: 5%;
+  transform: rotate(15deg);
+}
+
+.stadium-spotlight.right-beam {
+  right: 5%;
+  transform: rotate(-15deg);
+}
+
+.ambient-blue-glow {
+  position: absolute;
+  bottom: -15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80vw;
+  height: 50vh;
+  background: radial-gradient(circle, rgba(0, 168, 255, 0.06) 0%, transparent 70%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   LAYOUT COMPOSITION (LEFT 42% / RIGHT 58%)
+   ========================================================================== */
+.intro-graphics-wrapper {
+  display: grid;
+  grid-template-columns: 42% 58% !important;
+  width: 88vw;
+  max-width: 1600px;
+  height: 60vh;
+  align-items: center;
+  gap: 50px;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+/* LEFT SIDE - ASYMMETRICAL POLYGON FRAME */
+.intro-image-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  position: relative;
+}
+
+.skewed-image-wrap {
+  width: 100%;
+  height: 100%;
+  max-height: 550px;
+  background: linear-gradient(135deg, #070913 0%, #0c1020 100%);
+  border: 1px solid var(--intro-glass-border);
+  /* Asymmetric sports polygon crop */
+  /* clip-path: polygon(0 0, 90% 0, 100% 15%, 100% 100%, 10% 100%, 0 85%); */
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+}
+
+/* Dual-layered gold neon border around asymmetrical polygon image container */
+.skewed-image-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--intro-gold-solid);
+  /* clip-path: polygon(0 0, 90% 0, 100% 15%, 100% 100%, 10% 100%, 0 85%); */
+  pointer-events: none;
+  opacity: 0.85;
+  z-index: 5;
+}
+
+.silhouette-watermark {
+  position: absolute;
+  font-family: 'Oswald', sans-serif;
+  font-size: 20vw;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.015);
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+  bottom: -40px;
+  right: -20px;
+}
+
+.intro-img-element {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  object-position: bottom center;
+  z-index: 3;
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.95));
+}
+
+/* RIGHT SIDE - DETAILS AREA */
+.intro-details-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Top: Small Metallic Ribbon */
+.tv-tag {
+  background: var(--intro-gold-grad);
+  color: #02040a !important;
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: 3px !important;
+  padding: 5px 18px !important;
+  align-self: flex-start;
+  clip-path: polygon(0 0, 90% 0, 100% 100%, 0 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  text-transform: uppercase !important;
+  margin-bottom: 20px !important;
+  position: relative;
+}
+
+/* Center: Bold Condensed Player Name styling */
+.tv-player-name {
+  font-family: 'Oswald', sans-serif !important;
+  font-size: clamp(60px, 6.5vw, 92px) !important;
+  font-weight: 900 !important;
+  text-transform: uppercase !important;
+  line-height: 0.95 !important;
+  letter-spacing: -1px !important;
+  margin-bottom: 45px !important;
+  text-shadow: 0 10px 20px rgba(0,0,0,0.8);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.first-name-matte {
+  color: #f1f5f9; /* Matte White */
+}
+
+.last-name-gold {
+  background: var(--intro-gold-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--intro-gold-solid);
+}
+
+/* Bottom: One continuous premium information plate */
+.tv-info-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid var(--intro-glass-border) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
+  padding: 24px 30px !important;
+  position: relative;
+  box-sizing: border-box;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+/* Subtle carbon texture overlay on stats block */
+.tv-info-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+}
+
+.info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.info-block:not(:last-child) {
+  border-right: 1px dashed rgba(255, 255, 255, 0.1) !important;
+}
+
+.info-block:not(:first-child) {
+  padding-left: 30px !important;
+}
+
+.info-title {
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: rgba(255, 255, 255, 0.4) !important;
+  letter-spacing: 2.5px !important;
+  text-transform: uppercase !important;
+}
+
+.info-value {
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  text-transform: uppercase !important;
+}
+
+/* Highlight Base Price with absolute visual dominance */
+.info-block.highlight-gold .info-title {
+  color: var(--intro-gold-solid) !important;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+}
+
+.info-block.highlight-gold .info-value {
+  font-size: 34px !important;
+  font-weight: 900 !important;
+  background: var(--intro-gold-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--intro-gold-solid);
+  line-height: 1.0;
+}
+
+/* ==========================================================================
+   MOTION GRAPHICS KEYFRAMES
+   ========================================================================== */
+.animate-pop-in {
+  animation: intro-pop-in 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-right {
+  animation: intro-slide-right 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-delayed {
+  opacity: 0;
+  animation: intro-fade-in 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.4s;
+}
+
+@keyframes intro-pop-in {
+  0% { transform: scale(0.9) translateY(40px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes intro-slide-right {
+  0% { transform: translateX(-50px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes intro-fade-in {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}

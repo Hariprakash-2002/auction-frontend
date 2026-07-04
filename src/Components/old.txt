@@ -1,0 +1,151 @@
+ {/* ================== VIEW 7: DYNAMIC LIVE BROADCAST IDLE SCREEN ================== */}
+      {currentView === 'AUCTION_IDLE' && (
+        <div className="fullscreen-container idle-broadcast-overlay-canvas">
+          
+          {/* Top 75% Transparent Area for Live Venue Video Feed */}
+          <div className="idle-camera-safe-zone" />
+
+          {/* Bottom 25% Broadcast Info Bar (Positioned above Ticker) */}
+          <div className="idle-broadcast-info-bar animate-hud">
+            
+            {/* LEFT PANEL: Last Sold Player */}
+            <div className="idle-panel-segment idle-left-sold">
+              <span className="idle-panel-title">LAST SOLD PLAYER</span>
+              {lastSoldPlayerObj ? (
+                <div className="idle-sold-meta-strip">
+                  <strong className="idle-sold-pname">{lastSoldPlayerObj.playerName}</strong>
+                  <span className="idle-sold-team">{lastSoldPlayerObj.buyerTeam}</span>
+                  <div className="idle-sold-price-badge">
+                    <span>FINAL VALUE</span>
+                    <strong>{formatMoney(getPrice(lastSoldPlayerObj))}</strong>
+                  </div>
+                </div>
+              ) : (
+                <div className="idle-no-data">No sales registered yet</div>
+              )}
+            </div>
+
+            {/* CENTER PANEL: Dynamic Top 5 Leaderboard */}
+            <div className="idle-panel-segment idle-center-top5">
+              <span className="idle-panel-title">TOP 5 EXPENSIVE ACQUISITIONS</span>
+              <div className="idle-top5-table">
+                {top5Players.map((player, idx) => (
+                  <div key={player.id} className="idle-top5-row">
+                    <span className="top5-rank">#{idx + 1}</span>
+                    <span className="top5-name">{player.playerName}</span>
+                    <span className="top5-team">{player.buyerTeam}</span>
+                    <strong className="top5-price">{formatMoney(getPrice(player))}</strong>
+                  </div>
+                ))}
+                {top5Players.length === 0 && <div className="idle-no-data">No sales recorded</div>}
+              </div>
+            </div>
+
+            {/* RIGHT PANEL: Upcoming Player Teaser */}
+            <div className="idle-panel-segment idle-right-upcoming">
+              <span className="idle-panel-title">NEXT NOMINATION</span>
+              {upcomingPlayerObj ? (
+                <div className="idle-upcoming-meta-strip">
+                  <strong className="idle-upcoming-pname">{upcomingPlayerObj.playerName}</strong>
+                  <span className="idle-upcoming-role">{upcomingPlayerObj.role || "ALL-ROUNDER"}</span>
+                  <div className="idle-upcoming-price">
+                    <span>BASE</span>
+                    <strong>{formatMoney(upcomingPlayerObj.basePrice || 2000)}</strong>
+                  </div>
+                </div>
+              ) : (
+                <div className="idle-no-data">No upcoming nominations</div>
+              )}
+            </div>
+
+          </div>
+        </div>
+      )}
+
+
+
+
+
+
+      {/* ================== VIEW 3: SOLD CELEBRATION CARD ================== */}
+{currentView === 'SOLD_CELEBRATION' && activePlayer && (
+<div className={fullscreen-container sold-celebration-screen ${isRecordBuy ? 'is-record-buy-bg' : ''}}>
+<div className="sold-card-glow-wrap">
+<div className={sold-main-card ${isRecordBuy ? 'is-record-buy' : ''}}>
+
+{/* Dynamic Takeover Badge Insertion */}
+          {isRecordBuy ? (
+            <div className="record-takeover-badge">
+              <span>RECORD BREAKING BUY!</span>
+            </div>
+          ) : (
+            <div className="sold-banner-skew">SOLD</div>
+          )}
+
+          <div className="sold-avatar-frame">
+            <img 
+              src={getLocalPlayerPhoto(activePlayer.playerName)} 
+              alt="" 
+              className="sold-img" 
+              onError={handleImageError}
+            />
+          </div>
+          <h2 className="sold-name-title">{activePlayer.playerName}</h2>
+          <div 
+            className="sold-results-strip" 
+            style={{ background: `linear-gradient(90deg, ${getTeamColor(dynamicBuyerTeam, teams.find(t => t.name === dynamicBuyerTeam)?.colorCode)} 0%, #00122e 100%)` }}
+          >
+            <div className="result-segment">
+              <span className="segment-lbl">FRANCHISE</span>
+              <span className="segment-val">{dynamicBuyerTeam}</span>
+            </div>
+            <div className="result-segment align-right">
+              <span className="segment-lbl">FINAL PRICE</span>
+              <span className="segment-val price-highlight">{formatMoney(dynamicBidAmount)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+
+
+
+
+  {/* ================== VIEW 1: PLAYER ENTRANCE CARD ================== */}
+      {currentView === 'PLAYER_INTRO' && activePlayer && (
+        <div className="fullscreen-container player-intro-screen">
+          <div className="intro-graphics-wrapper">
+            <div className="intro-image-container">
+              <div className="skewed-image-wrap">
+                <img 
+                  src={getLocalPlayerPhoto(activePlayer.playerName)} 
+                  alt={activePlayer.playerName} 
+                  className="intro-img-element animate-pop-in" 
+                  onError={handleImageError}
+                />
+              </div>
+            </div>
+            <div className="intro-details-container">
+              <div className="tv-tag animate-slide-right">MPL AUCTION 2026</div>
+              <h1 className="tv-player-name animate-slide-right">{activePlayer.playerName}</h1>
+              <div className="tv-info-strip animate-fade-in-delayed">
+                <div className="info-block">
+                  <span className="info-title">ROLE</span>
+                  <span className="info-value role-width">{activePlayer.role || 'ALL-ROUNDER'}</span>
+                </div>
+                <div className="info-block">
+                  <span className="info-title">NATIONALITY</span>
+                  <span className="info-value village-width" style={{ color: isForeignPlayer(activePlayer.nationality) ? '#fb7185' : 'inherit' }}>
+                    {isForeignPlayer(activePlayer.nationality) ? 'FOREIGN (AGP)' : (activePlayer.nationality || 'INDIA')}
+                  </span>
+                </div>
+                <div className="info-block highlight-gold">
+                  <span className="info-title">BASE PRICE</span>
+                  <span className="info-value base-width">{formatMoney(activePlayer.basePrice || 2000)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}

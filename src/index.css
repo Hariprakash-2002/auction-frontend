@@ -1,0 +1,31 @@
+/* Import a clean, modern geometric font for the broadcast graphics */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+/* Reset margins, paddings, and force border-box sizing globally */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+  
+  /* CRITICAL FOR OBS: Forces the background of the browser to be fully transparent */
+  background-color: transparent !important;
+  background: transparent !important;
+  
+  /* Hides scrollbars from the browser window so they do not show on stream */
+  overflow: hidden;
+}
+
+/* Ensure images and media don't cause layout shifting */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Custom Selection color matching the IPL theme */
+::selection {
+  background: #00e5ff;
+  color: #000000;
+}
